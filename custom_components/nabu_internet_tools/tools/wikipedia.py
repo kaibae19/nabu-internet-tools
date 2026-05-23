@@ -17,7 +17,10 @@ class WikipediaLookupTool(llm.Tool):
     description = (
         "Look up a topic on Wikipedia and return a short factual summary. "
         "Useful for 'what is X', 'who is Y', 'tell me about Z'. Returns the "
-        "summary text plus a URL for the full article."
+        "summary text plus a URL for the full article. "
+        "IMPORTANT: When responding to the user, quote the 'summary' field "
+        "verbatim or paraphrase only the facts it contains — do not invent "
+        "additional details about the subject."
     )
     parameters = vol.Schema(
         {
