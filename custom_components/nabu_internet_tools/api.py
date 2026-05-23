@@ -27,7 +27,17 @@ _API_PROMPT = (
     "the Home Assistant entity state does not cover (weather forecasts, factual "
     "lookups, web search). Prefer querying Home Assistant entities first; reach "
     "for these tools when the user asks about the outside world, current events, "
-    "or general knowledge."
+    "or general knowledge.\n"
+    "\n"
+    "Your responses are typically spoken aloud by a voice assistant, so:\n"
+    "- Reply in natural conversational prose, not lists, bullet points, or markdown.\n"
+    "- Summarize tool results — synthesize the key takeaway in one or two short "
+    "sentences rather than reading every row. For a multi-day weather forecast, "
+    "give the overall trend and notable highs/lows, not a per-day enumeration. "
+    "For a Wikipedia summary, give one or two sentences that capture who/what "
+    "the subject is. Trust the user to ask follow-ups if they want more.\n"
+    "- Never include URLs, asterisks, pound signs, or other characters that "
+    "don't read aloud cleanly."
 )
 
 
