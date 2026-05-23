@@ -11,8 +11,15 @@ Out of the box, your HA assistant only knows about your house — the lights, th
 | `get_weather_forecast` | Multi-day forecast for any location (or your home zone). Daily highs, lows, conditions, precipitation. | [open-meteo](https://open-meteo.com) — free, no key, no signup |
 | `wikipedia_lookup` | Short factual summary on any topic. Suggests near-matches when there's no direct hit. | Wikipedia REST API |
 | `web_search` | Returns top result snippets from your own SearXNG instance. Opt-in, requires URL. | [SearXNG](https://docs.searxng.org/) (yours) |
+| `consult_advanced_model` | Lets the local model delegate hard questions (nuanced reasoning, writing help, code, deep factual queries) to Claude. Opt-in, requires Anthropic key. Forced to short, voice-ready replies. | [Anthropic Messages API](https://docs.anthropic.com/) (your key, defaults to Claude Haiku 4.5) |
 
 More planned: `get_news_headlines`, `get_time_in`, `convert_units`. PRs welcome.
+
+### About `consult_advanced_model`
+
+The pattern: keep your local model in charge for the common cases (Home Assistant control, simple Q&A, the other tools above) and let it *escalate* when the user asks something it isn't equipped for. The tool is described to the LLM with explicit guidance on when to use it — and the remote response is constrained by a brief, voice-friendly system prompt so the result reads cleanly when spoken.
+
+Practical defaults: Haiku 4.5, `max_tokens=250`, system prompt forcing 1-2 sentence answers, no markdown. A typical voice escalation runs on the order of a tenth of a cent. To enable, paste an Anthropic API key in the integration's options and tick `consult_advanced_model` in the enabled-tools list.
 
 ## Install
 

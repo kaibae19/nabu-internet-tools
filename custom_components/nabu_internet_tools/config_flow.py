@@ -12,12 +12,17 @@ from homeassistant.helpers.selector import (
     SelectSelectorConfig,
     SelectSelectorMode,
     TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
 )
 
 from .const import (
     ALL_TOOLS,
+    CONF_ANTHROPIC_API_KEY,
+    CONF_ANTHROPIC_MODEL,
     CONF_ENABLED_TOOLS,
     CONF_SEARXNG_URL,
+    DEFAULT_ANTHROPIC_MODEL,
     DEFAULT_ENABLED_TOOLS,
     DOMAIN,
 )
@@ -30,6 +35,33 @@ def _tool_select() -> SelectSelector:
             multiple=True,
             mode=SelectSelectorMode.LIST,
         )
+    )
+
+
+def _api_key_field() -> TextSelector:
+    return TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
+
+
+def _schema(current: dict | None = None) -> vol.Schema:
+    current = current or {}
+    return vol.Schema(
+        {
+            vol.Optional(
+                CONF_SEARXNG_URL, default=current.get(CONF_SEARXNG_URL, "")
+            ): TextSelector(),
+            vol.Optional(
+                CONF_ANTHROPIC_API_KEY,
+                default=current.get(CONF_ANTHROPIC_API_KEY, ""),
+            ): _api_key_field(),
+            vol.Optional(
+                CONF_ANTHROPIC_MODEL,
+                default=current.get(CONF_ANTHROPIC_MODEL, DEFAULT_ANTHROPIC_MODEL),
+            ): TextSelector(),
+            vol.Optional(
+                CONF_ENABLED_TOOLS,
+                default=current.get(CONF_ENABLED_TOOLS, list(DEFAULT_ENABLED_TOOLS)),
+            ): _tool_select(),
+        }
     )
 
 
@@ -48,26 +80,22 @@ class NabuInternetToolsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             return self.async_create_entry(
                 title="Nabu Internet Tools",
-                data={CONF_SEARXNG_URL: user_input.get(CONF_SEARXNG_URL, "")},
+                data={},
                 options={
                     CONF_SEARXNG_URL: user_input.get(CONF_SEARXNG_URL, ""),
+                    CONF_ANTHROPIC_API_KEY: user_input.get(
+                        CONF_ANTHROPIC_API_KEY, ""
+                    ),
+                    CONF_ANTHROPIC_MODEL: user_input.get(
+                        CONF_ANTHROPIC_MODEL, DEFAULT_ANTHROPIC_MODEL
+                    ),
                     CONF_ENABLED_TOOLS: user_input.get(
                         CONF_ENABLED_TOOLS, list(DEFAULT_ENABLED_TOOLS)
                     ),
                 },
             )
 
-        return self.async_show_form(
-            step_id="user",
-            data_schema=vol.Schema(
-                {
-                    vol.Optional(CONF_SEARXNG_URL, default=""): TextSelector(),
-                    vol.Optional(
-                        CONF_ENABLED_TOOLS, default=list(DEFAULT_ENABLED_TOOLS)
-                    ): _tool_select(),
-                }
-            ),
-        )
+        return self.async_show_form(step_id="user", data_schema=_schema())
 
     @staticmethod
     @callback
@@ -89,18 +117,5 @@ class NabuInternetToolsOptionsFlow(config_entries.OptionsFlow):
         if user_input is not None:
             return self.async_create_entry(title="", data=user_input)
 
-        current = self._entry.options or self._entry.data
-        return self.async_show_form(
-            step_id="init",
-            data_schema=vol.Schema(
-                {
-                    vol.Optional(
-                        CONF_SEARXNG_URL, default=current.get(CONF_SEARXNG_URL, "")
-                    ): TextSelector(),
-                    vol.Optional(
-                        CONF_ENABLED_TOOLS,
-                        default=current.get(CONF_ENABLED_TOOLS, list(DEFAULT_ENABLED_TOOLS)),
-                    ): _tool_select(),
-                }
-            ),
-        )
+        current = dict(self._entry.options or self._entry.data or {})
+        return self.async_show_form(step_id="init", data_schema=_schema(current))

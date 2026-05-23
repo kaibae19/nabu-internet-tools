@@ -3,9 +3,11 @@
     "step": {
       "user": {
         "title": "Nabu Internet Tools",
-        "description": "Curated internet tools your LLM conversation agent can use. Web search uses a SearXNG instance you control — leave blank to disable.",
+        "description": "Curated internet tools your LLM conversation agent can use. Web search routes through a SearXNG instance you control. The 'consult advanced model' tool delegates hard questions to Anthropic Claude — leave the key blank to keep it disabled.",
         "data": {
           "searxng_url": "SearXNG URL (e.g. http://192.168.x.x:8888)",
+          "anthropic_api_key": "Anthropic API key (optional, enables consult_advanced_model)",
+          "anthropic_model": "Anthropic model",
           "enabled_tools": "Enabled tools"
         }
       }
@@ -20,6 +22,8 @@
         "title": "Nabu Internet Tools options",
         "data": {
           "searxng_url": "SearXNG URL",
+          "anthropic_api_key": "Anthropic API key",
+          "anthropic_model": "Anthropic model",
           "enabled_tools": "Enabled tools"
         }
       }
