@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nabu Internet Tools",
+        "description": "Curated internet tools your LLM conversation agent can use. Web search uses a SearXNG instance you control — leave blank to disable.",
+        "data": {
+          "searxng_url": "SearXNG URL (e.g. http://192.168.x.x:8888)",
+          "enabled_tools": "Enabled tools"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Nabu Internet Tools is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nabu Internet Tools options",
+        "data": {
+          "searxng_url": "SearXNG URL",
+          "enabled_tools": "Enabled tools"
+        }
+      }
+    }
+  }
+}

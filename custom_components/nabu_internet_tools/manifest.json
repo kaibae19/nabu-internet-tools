@@ -1,0 +1,12 @@
+{
+  "domain": "nabu_internet_tools",
+  "name": "Nabu Internet Tools",
+  "documentation": "https://github.com/kaibae19/nabu-internet-tools",
+  "issue_tracker": "https://github.com/kaibae19/nabu-internet-tools/issues",
+  "codeowners": ["@kaibae19"],
+  "config_flow": true,
+  "dependencies": [],
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}
