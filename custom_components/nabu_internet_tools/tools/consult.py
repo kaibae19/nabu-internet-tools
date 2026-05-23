@@ -88,6 +88,8 @@ class ConsultAdvancedModelTool(llm.Tool):
             f"Question: {question}\n\nContext: {context}" if context else question
         )
 
+        _LOG.info("consult_advanced_model -> %s: %r", self._model, question[:120])
+
         try:
             async with httpx.AsyncClient(timeout=_TIMEOUT_S) as client:
                 r = await client.post(
